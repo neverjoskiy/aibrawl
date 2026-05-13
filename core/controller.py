@@ -1,178 +1,231 @@
-"""Keyboard input layer — hysteresis + strafing for smooth navigation."""
+"""Win32 low-level input — WASD + attack key + ultimate.
 
+Uses SendInput to bypass DirectInput-only games. The attack is triggered by
+a keypress (SPACE by default) because emulators map it to "tap to auto-aim".
+If you prefer mouse-click aiming, set `attack_key = None` and pass a target
+position to `aim_and_attack`.
+"""
+
+from __future__ import annotations
+
+import ctypes
+import ctypes.wintypes
 import math
-import random
 import time
-from pynput.keyboard import Controller, Key
-from pynput.mouse import Controller as MouseController, Button
+from typing import Optional, Tuple
+
 from config import (
-    MOVEMENT_KEYS, ULT_KEY,
     CENTER_X, CENTER_Y,
-    KITE_RETREAT_DIST,
     ATTACK_COOLDOWN, ULT_COOLDOWN,
-    KITE_PERP_WEIGHT, KITE_RETREAT_WEIGHT,
-    HYSTERESIS_DEG,
+    HYSTERESIS_DEG, ATTACK_KEY, ULT_KEY,
 )
 
 
+# ---------------------------------------------------------------------
+# Win32 plumbing
+# ---------------------------------------------------------------------
+_user32 = ctypes.windll.user32
+_FindWindowW = _user32.FindWindowW
+_SetForegroundWindow = _user32.SetForegroundWindow
+_ShowWindow = _user32.ShowWindow
+_IsIconic = _user32.IsIconic
+_SetCursorPos = _user32.SetCursorPos
+_GetCursorPos = _user32.GetCursorPos
+
+_SW_RESTORE = 9
+
+_VK_MAP = {
+    "w": 0x57, "a": 0x41, "s": 0x53, "d": 0x44,
+    "q": 0x51, "e": 0x45, "f": 0x46,
+    "space": 0x20, "shift": 0x10, "ctrl": 0x11, "alt": 0x12,
+}
+
+INPUT_KEYBOARD = 1
+INPUT_MOUSE = 0
+KEYEVENTF_KEYUP = 0x0002
+MOUSEEVENTF_LEFTDOWN = 0x0002
+MOUSEEVENTF_LEFTUP = 0x0004
+
+
+class _KEYBDINPUT(ctypes.Structure):
+    _fields_ = [
+        ("wVk", ctypes.c_ushort),
+        ("wScan", ctypes.c_ushort),
+        ("dwFlags", ctypes.c_ulong),
+        ("time", ctypes.c_ulong),
+        ("dwExtraInfo", ctypes.POINTER(ctypes.c_ulong)),
+    ]
+
+
+class _MOUSEINPUT(ctypes.Structure):
+    _fields_ = [
+        ("dx", ctypes.c_long),
+        ("dy", ctypes.c_long),
+        ("mouseData", ctypes.c_ulong),
+        ("dwFlags", ctypes.c_ulong),
+        ("time", ctypes.c_ulong),
+        ("dwExtraInfo", ctypes.POINTER(ctypes.c_ulong)),
+    ]
+
+
+class _INPUT_I(ctypes.Union):
+    _fields_ = [("ki", _KEYBDINPUT), ("mi", _MOUSEINPUT)]
+
+
+class _INPUT(ctypes.Structure):
+    _fields_ = [("type", ctypes.c_ulong), ("ii", _INPUT_I)]
+
+
+_SendInput = _user32.SendInput
+
+
+def _send_key(vk: int, press: bool) -> None:
+    inp = _INPUT()
+    inp.type = INPUT_KEYBOARD
+    inp.ii.ki.wVk = vk
+    inp.ii.ki.wScan = 0
+    inp.ii.ki.dwFlags = 0 if press else KEYEVENTF_KEYUP
+    inp.ii.ki.time = 0
+    inp.ii.ki.dwExtraInfo = None
+    _SendInput(1, ctypes.byref(inp), ctypes.sizeof(inp))
+
+
+def _send_mouse_click() -> None:
+    down = _INPUT(); down.type = INPUT_MOUSE; down.ii.mi.dwFlags = MOUSEEVENTF_LEFTDOWN
+    _SendInput(1, ctypes.byref(down), ctypes.sizeof(down))
+    time.sleep(0.012)
+    up = _INPUT(); up.type = INPUT_MOUSE; up.ii.mi.dwFlags = MOUSEEVENTF_LEFTUP
+    _SendInput(1, ctypes.byref(up), ctypes.sizeof(up))
+
+
+def focus_emulator(titles=("LDPlayer", "BlueStacks", "BlueStacks App Player", "Nox", "MEmu")) -> int:
+    for title in titles:
+        hwnd = _FindWindowW(None, title)
+        if hwnd:
+            if _IsIconic(hwnd):
+                _ShowWindow(hwnd, _SW_RESTORE)
+            _send_key(0x12, True)
+            _send_key(0x12, False)
+            _SetForegroundWindow(hwnd)
+            return hwnd
+    return 0
+
+
+# ---------------------------------------------------------------------
+# Controller
+# ---------------------------------------------------------------------
 class InputController:
-    """
-    Translates navigation commands into pynput events.
-    Adds hysteresis at sector boundaries to reduce WASD stutter.
-    """
+    """Tap WASD keys based on target direction; tap attack / ult with cooldown."""
 
     def __init__(self):
-        self.kb = Controller()
-        self.mouse = MouseController()
         self._pressed: set[str] = set()
         self._last_attack_ts = 0.0
         self._last_ult_ts = 0.0
-        self._last_sector_name: str | None = None
+        self._last_angle: Optional[float] = None
 
-    # ------------------------------------------------------------------
-    # Low-level helpers
-    # ------------------------------------------------------------------
-    @staticmethod
-    def _to_keyobj(symbol: str):
-        if symbol == "space":
-            return Key.space
-        if len(symbol) == 1:
-            return symbol
-        return getattr(Key, symbol, None)
-
-    def _press(self, name: str):
-        key = self._to_keyobj(name)
-        if key and name not in self._pressed:
-            self.kb.press(key)
+    # --- low level ---------------------------------------------------
+    def _press(self, name: str) -> None:
+        vk = _VK_MAP.get(name)
+        if vk and name not in self._pressed:
+            _send_key(vk, True)
             self._pressed.add(name)
 
-    def _release(self, name: str):
-        key = self._to_keyobj(name)
-        if key and name in self._pressed:
-            self.kb.release(key)
+    def _release(self, name: str) -> None:
+        vk = _VK_MAP.get(name)
+        if vk and name in self._pressed:
+            _send_key(vk, False)
             self._pressed.discard(name)
 
-    def release_all(self):
-        for name in list(self._pressed):
-            self._release(name)
+    def release_all(self) -> None:
+        for n in list(self._pressed):
+            self._release(n)
 
-    def release_movement(self):
-        for k in MOVEMENT_KEYS:
+    def _set_keys(self, desired: set[str]) -> None:
+        for k in self._pressed - desired:
             self._release(k)
+        for k in desired - self._pressed:
+            self._press(k)
 
-    # ------------------------------------------------------------------
-    # 8-directional movement from an angle  (with hysteresis)
-    # ------------------------------------------------------------------
-    _SECTORS = [
-        (0.0, 22.5, {"d"}, "d"),
-        (22.5, 67.5, {"w", "d"}, "wd"),
-        (67.5, 112.5, {"w"}, "w"),
-        (112.5, 157.5, {"w", "a"}, "wa"),
-        (157.5, 202.5, {"a"}, "a"),
-        (202.5, 247.5, {"s", "a"}, "sa"),
-        (247.5, 292.5, {"s"}, "s"),
-        (292.5, 337.5, {"s", "d"}, "sd"),
-    ]
-
-    def _apply_direction(self, angle_deg: float):
-        a = (angle_deg + 360) % 360
-        desired: set[str] = {"d"}
-        sector_name = "d"
-
-        # Hysteresis: if we're near a previous sector boundary, stay there
-        if self._last_sector_name is not None:
-            for low, high, keys, name in self._SECTORS:
-                if name == self._last_sector_name:
-                    # Widen the sector by HYSTERESIS_DEG on each side
-                    lo = (low - HYSTERESIS_DEG) % 360
-                    hi = (high + HYSTERESIS_DEG) % 360
-                    if lo <= hi:
-                        if lo <= a < hi:
-                            desired = keys
-                            sector_name = name
-                            break
-                    else:
-                        if a >= lo or a < hi:
-                            desired = keys
-                            sector_name = name
-                            break
-            else:
-                # Previous sector no longer matches, find new one normally
-                desired, sector_name = self._sector_for(a)
-        else:
-            desired, sector_name = self._sector_for(a)
-
-        self._last_sector_name = sector_name
-        for k in MOVEMENT_KEYS:
-            if k in desired:
-                self._press(k)
-            else:
-                self._release(k)
-
-    @classmethod
-    def _sector_for(cls, a: float):
-        for low, high, keys, name in cls._SECTORS:
-            if low <= a < high:
+    # --- angle → keys ------------------------------------------------
+    @staticmethod
+    def _sector_for(angle: float) -> Tuple[set[str], str]:
+        a = angle % 360
+        if a < 0:
+            a += 360
+        sectors = [
+            (22.5, 67.5,   {"w", "d"}, "wd"),
+            (67.5, 112.5,  {"w"},       "w"),
+            (112.5, 157.5, {"w", "a"}, "wa"),
+            (157.5, 202.5, {"a"},       "a"),
+            (202.5, 247.5, {"s", "a"}, "sa"),
+            (247.5, 292.5, {"s"},       "s"),
+            (292.5, 337.5, {"s", "d"}, "sd"),
+        ]
+        for lo, hi, keys, name in sectors:
+            if lo <= a < hi:
                 return keys, name
         return {"d"}, "d"
 
-    # ------------------------------------------------------------------
-    # High-level commands
-    # ------------------------------------------------------------------
-    def move_to_point(self, target: tuple[int, int]):
+    def move_to_point(self, target: Tuple[int, int]) -> None:
         tx, ty = target
         dx = tx - CENTER_X
         dy = CENTER_Y - ty
+        # Dead zone: close to player → release keys so bot doesn't jitter.
+        if abs(dx) < 25 and abs(dy) < 25:
+            self.release_all()
+            self._last_angle = None
+            return
         angle = math.degrees(math.atan2(dy, dx))
-        self._apply_direction(angle)
+        if self._last_angle is not None:
+            delta = abs(((angle - self._last_angle + 180) % 360) - 180)
+            if delta < HYSTERESIS_DEG:
+                angle = self._last_angle
+        keys, _ = self._sector_for(angle)
+        self._last_angle = angle
+        self._set_keys(keys)
 
-    def move_away(self, danger: tuple[int, int]):
-        dx = CENTER_X - danger[0]
-        dy = CENTER_Y - danger[1]
-        angle = math.degrees(math.atan2(dy, dx))
-        self._apply_direction(angle)
+    # --- attack / ult -----------------------------------------------
+    @staticmethod
+    def _get_cursor_pos() -> Tuple[int, int]:
+        pt = ctypes.wintypes.POINT()
+        _GetCursorPos(ctypes.byref(pt))
+        return pt.x, pt.y
 
-    def strafe_to_point(self, target: tuple[int, int], offset_deg: float = 55.0):
-        """Orbit/strafe toward target at an angle offset (e.g. 55 deg = diagonal approach)."""
-        tx, ty = target
-        dx = tx - CENTER_X
-        dy = CENTER_Y - ty
-        base_angle = math.degrees(math.atan2(dy, dx))
-        self._apply_direction(base_angle + offset_deg)
-
-    def kite_fixed(self, enemy_pos: tuple[int, int], angle_offset_deg: float):
-        """
-        Orbit the enemy at a fixed ±angle.
-        If enemy is very close, blend in a retreat vector.
-        """
-        ex, ey = enemy_pos
-        dx = ex - CENTER_X
-        dy = CENTER_Y - ey
-        base_angle = math.degrees(math.atan2(dy, dx))
-        move_angle = base_angle + angle_offset_deg
-
-        dist = math.hypot(dx, dy)
-        if dist < KITE_RETREAT_DIST:
-            away_angle = math.degrees(math.atan2(-dy, -dx))
-            move_angle = (move_angle * KITE_PERP_WEIGHT + away_angle * KITE_RETREAT_WEIGHT)
-            move_angle /= (KITE_PERP_WEIGHT + KITE_RETREAT_WEIGHT)
-
-        self._apply_direction(move_angle)
-
-    def kite_vector(self, nav_target: tuple[int, int]):
-        """New: move toward a computed navigation point (force-field kite)."""
-        self.move_to_point(nav_target)
-
-    def attack(self):
+    def aim_and_attack(self, target: Optional[Tuple[int, int]]) -> None:
         now = time.time()
-        if now - self._last_attack_ts >= ATTACK_COOLDOWN:
-            self.mouse.press(Button.left)
-            self.mouse.release(Button.left)
-            self._last_attack_ts = now
+        if now - self._last_attack_ts < ATTACK_COOLDOWN:
+            return
+        # Ignore noisy targets too close to the player centre (likely own body / UI).
+        if target is not None and abs(target[0] - CENTER_X) < 80 and abs(target[1] - CENTER_Y) < 80:
+            return
+        self._last_attack_ts = now
 
-    def use_ult(self):
+        # Preferred: keyboard attack key — emulator maps it to auto-aim,
+        # avoids yanking the desktop cursor away from the user.
+        if ATTACK_KEY:
+            vk = _VK_MAP.get(ATTACK_KEY)
+            if vk is not None:
+                _send_key(vk, True)
+                time.sleep(0.02)
+                _send_key(vk, False)
+                return
+
+        # Fallback: mouse aim + click.
+        if target is None:
+            return
+        old_x, old_y = self._get_cursor_pos()
+        _SetCursorPos(int(target[0]), int(target[1]))
+        time.sleep(0.012)
+        _send_mouse_click()
+        time.sleep(0.012)
+        _SetCursorPos(old_x, old_y)
+
+    def use_ult(self) -> None:
         now = time.time()
-        if now - self._last_ult_ts >= ULT_COOLDOWN:
-            self.kb.press(self._to_keyobj(ULT_KEY))
-            self.kb.release(self._to_keyobj(ULT_KEY))
-            self._last_ult_ts = now
+        if now - self._last_ult_ts < ULT_COOLDOWN:
+            return
+        self._last_ult_ts = now
+        vk = _VK_MAP.get(ULT_KEY, 0x51)
+        _send_key(vk, True)
+        time.sleep(0.04)
+        _send_key(vk, False)

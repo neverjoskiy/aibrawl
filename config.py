@@ -1,171 +1,276 @@
+"""NeuroBrawl configuration — single source of truth.
+
+Access through the singleton `cfg = Config()` or via the flat legacy aliases
+exported at the bottom. Values are tuned against real 1920x1080 gameplay
+frames from `dataset/raw/`.
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass, field
+
 import numpy as np
 
-# =============================================================================
-# Screen & Geometry (Fullscreen LDPlayer / BlueStacks 1920x1080)
-# =============================================================================
-SCREEN_WIDTH = 1920
-SCREEN_HEIGHT = 1080
-CENTER_X = SCREEN_WIDTH // 2
-CENTER_Y = SCREEN_HEIGHT // 2
 
 # =============================================================================
-# Targeting & Filtering — Red HP Bars
+# Screen
 # =============================================================================
-DISTANCE_THRESHOLD = 250       # switch from chase to kite (closer = more aggressive)
-KITE_RETREAT_DIST = 180        # backpedal only when very close
-HYSTERESIS = 15                # dead zone to avoid stutter around the threshold
+@dataclass
+class ScreenConfig:
+    width: int = 1920
+    height: int = 1080
 
-MIN_CONTOUR_AREA = 8          # catch distant thin HP bars
-MAX_CONTOUR_AREA = 8000
-HP_BAR_MIN_RATIO = 2.0         # HP bars are wide & flat (w/h > 2.0)
-HP_BAR_MAX_HEIGHT = 20         # ignore tall UI banners ("Goal!" etc.)
-SCREEN_EDGE_MARGIN = 80        # ignore detections within N px of screen edge (UI noise)
-UI_TOP_MARGIN = 120            # ignore top UI band (scoreboard, "Goal!" banners)
-UI_BOTTOM_MARGIN = 100         # ignore bottom UI band (ability buttons, joysticks)
+    @property
+    def center_x(self) -> int:
+        return self.width // 2
 
-# =============================================================================
-# Red HSV (enemy HP) — tuned for exact Brawl Stars red #e9162f
-# OpenCV HSV of #e9162f ≈ H:176  S:231  V:233
-# =============================================================================
-RED_HSV_LOWER1 = np.array([170, 150, 80], dtype=np.uint8)
-RED_HSV_UPPER1 = np.array([180, 255, 255], dtype=np.uint8)
+    @property
+    def center_y(self) -> int:
+        return self.height // 2
 
-RED_HSV_LOWER2 = np.array([0, 150, 80], dtype=np.uint8)
-RED_HSV_UPPER2 = np.array([5, 255, 255], dtype=np.uint8)
-
-# Extra red range for bright in-game reds (e.g. under effects / different lighting)
-# HSL 352.9, 90.6%, 91.4% -> OpenCV HSV roughly H:176, S:231, V:233
-RED_HSV_LOWER3 = np.array([170, 200, 200], dtype=np.uint8)
-RED_HSV_UPPER3 = np.array([180, 255, 255], dtype=np.uint8)
 
 # =============================================================================
-# Teammate HSV — hsl(186.4, 99.6%, 100%) ≈ OpenCV H:93  S:254  V:255
+# Vision
 # =============================================================================
-TEAM_HSV_LOWER = np.array([85, 200, 200], dtype=np.uint8)
-TEAM_HSV_UPPER = np.array([100, 255, 255], dtype=np.uint8)
-TEAM_MIN_AREA = 15
+@dataclass
+class VisionConfig:
+    # --- ONNX (preferred; skipped automatically when missing) --------------
+    onnx_model: str = "models/brawlers.onnx"
+    onnx_classes: str = "assets/classes.json"
+    onnx_input_size: int = 640
+    onnx_confidence: float = 0.45
+    onnx_iou_threshold: float = 0.45
+
+    # --- HP-bar detector (HSV fallback, primary real path) -----------------
+    # Two hue ranges cover the full red wrap-around.
+    red_hsv_lower1: np.ndarray = field(
+        default_factory=lambda: np.array([0, 140, 100], dtype=np.uint8)
+    )
+    red_hsv_upper1: np.ndarray = field(
+        default_factory=lambda: np.array([8, 255, 255], dtype=np.uint8)
+    )
+    red_hsv_lower2: np.ndarray = field(
+        default_factory=lambda: np.array([172, 140, 100], dtype=np.uint8)
+    )
+    red_hsv_upper2: np.ndarray = field(
+        default_factory=lambda: np.array([180, 255, 255], dtype=np.uint8)
+    )
+    hp_bar_min_w: int = 28
+    hp_bar_max_w: int = 140
+    hp_bar_min_h: int = 5
+    hp_bar_max_h: int = 18
+    hp_bar_min_aspect: float = 3.0
+    hp_bar_min_solidity: float = 0.30  # real bars 0.35-0.60 range
+    hp_bar_min_fill: float = 0.35      # mask must fill >=35% of bbox
+    hp_bar_body_offset: int = 45     # pixels below bar centre where body stands
+    hp_bar_body_height: int = 90     # approx body height used for bbox
+    hp_bar_dedup_dist: int = 40      # cluster near-duplicate bars
+    hp_bar_confirm_frames: int = 3   # require the track to persist N frames
+
+    # --- Own HP (green/cyan ring around player) ----------------------------
+    own_hp_hsv_lower: np.ndarray = field(
+        default_factory=lambda: np.array([35, 80, 80], dtype=np.uint8)
+    )
+    own_hp_hsv_upper: np.ndarray = field(
+        default_factory=lambda: np.array([95, 255, 255], dtype=np.uint8)
+    )
+    own_hp_roi_w: int = 260
+    own_hp_roi_h: int = 180
+
+    # --- Gas zone (toxic purple on showdown edges) -------------------------
+    gas_hsv_lower: np.ndarray = field(
+        default_factory=lambda: np.array([130, 140, 100], dtype=np.uint8)
+    )
+    gas_hsv_upper: np.ndarray = field(
+        default_factory=lambda: np.array([155, 255, 220], dtype=np.uint8)
+    )
+    gas_edge_margin: int = 120
+    gas_min_area: int = 25000
+
+    # --- UI / frame masking ------------------------------------------------
+    screen_edge_margin: int = 90
+    ui_top_margin: int = 200         # hides team HP banner at y~160-180
+    ui_bottom_margin: int = 190      # hides ability buttons + joystick overlay
+    self_exclusion_radius: int = 130 # ignore detections too close to centre
+
+    # --- Tracker -----------------------------------------------------------
+    track_max_age: int = 6
+    track_iou_thresh: float = 0.2    # HP-bars shrink/grow, so looser IOU
+    track_dist_thresh: int = 80      # px: also match if centres are near
+    track_min_confidence: float = 0.2
+
+    # --- Processing --------------------------------------------------------
+    process_scale: float = 1.0       # HP-bar detection needs full res
+
 
 # =============================================================================
-# Attack target colour (pinkish light red) — RGB(250,168,171)
-# OpenCV HSV ≈ H:179  S:84  V:250
+# Navigation
 # =============================================================================
-ATTACK_HSV_LOWER = np.array([175, 40, 180], dtype=np.uint8)
-ATTACK_HSV_UPPER = np.array([180, 130, 255], dtype=np.uint8)
-ATTACK_MIN_AREA = 30
-ATTACK_MAX_AREA = 5000
+@dataclass
+class NavConfig:
+    grid_cell: int = 40
+    enemy_cost_radius: int = 80       # softer enemy zone
+    enemy_cost: int = 2
+    wall_cost: int = 5                 # blocking
+    wall_repel_radius: int = 60        # much tighter than old 220
+    astar_straight_cost: int = 10
+    astar_diagonal_cost: int = 14
+    enemy_extrapolate_frames: int = 3
+    astar_max_expansions: int = 2000   # budget cap to keep FPS steady
+
 
 # =============================================================================
-# Enemy foot circles (red team indicator under brawler)
-# Same red hues as HP bars, but looking for ~round blobs (ratio ~0.5-1.5)
+# Combat
 # =============================================================================
-FOOT_CIRCLE_MIN_AREA = 50
-FOOT_CIRCLE_MAX_AREA = 5000
-FOOT_CIRCLE_MIN_RATIO = 0.3    # w/h — circles are not flat bars
-FOOT_CIRCLE_MAX_RATIO = 1.8
-FOOT_CIRCLE_MIN_HEIGHT = 12
-FOOT_CIRCLE_MAX_HEIGHT = 80
+@dataclass
+class CombatConfig:
+    distance_threshold: int = 280
+    kite_retreat_dist: int = 200
+    hysteresis: int = 25
+    kite_switch_interval: float = 1.8
+    kite_angle_offset: float = 55.0
+    kite_optimal_dist: int = 220
+    attack_cooldown: float = 0.18
+    ult_cooldown: float = 6.0
+    patrol_interval: float = 2.5
+    patrol_min_dist: int = 200
+    patrol_max_dist: int = 450
+    min_delay: float = 0.001
+    max_delay: float = 0.008
+    target_fps: int = 25
+    low_hp_threshold: int = 35
+    heal_pickup_threshold: int = 65
+
 
 # =============================================================================
-# Template Matching (user-supplied images in ./assets/)
+# Input
 # =============================================================================
+@dataclass
+class InputConfig:
+    movement_keys: list[str] = field(default_factory=lambda: ["w", "a", "s", "d"])
+    # None → attack via left mouse click (default).
+    # Set to "space" / "e" / any VK key to attack with the keyboard instead.
+    attack_key: str | None = None
+    ult_key: str = "q"
+    hysteresis_deg: float = 10.0
+
+
+# =============================================================================
+# Root config
+# =============================================================================
+@dataclass
+class Config:
+    screen: ScreenConfig = field(default_factory=ScreenConfig)
+    vision: VisionConfig = field(default_factory=VisionConfig)
+    nav: NavConfig = field(default_factory=NavConfig)
+    combat: CombatConfig = field(default_factory=CombatConfig)
+    input: InputConfig = field(default_factory=InputConfig)
+
+    @property
+    def center_x(self) -> int:
+        return self.screen.center_x
+
+    @property
+    def center_y(self) -> int:
+        return self.screen.center_y
+
+
+cfg = Config()
+
+# =============================================================================
+# Flat legacy aliases (kept to avoid touching every module)
+# =============================================================================
+SCREEN_WIDTH = cfg.screen.width
+SCREEN_HEIGHT = cfg.screen.height
+CENTER_X = cfg.center_x
+CENTER_Y = cfg.center_y
+
+# Vision
+ONNX_MODEL_PATH = cfg.vision.onnx_model
+ONNX_CLASSES_PATH = cfg.vision.onnx_classes
+ONNX_INPUT_SIZE = cfg.vision.onnx_input_size
+ONNX_CONFIDENCE = cfg.vision.onnx_confidence
+ONNX_IOU_THRESHOLD = cfg.vision.onnx_iou_threshold
+RED_HSV_LOWER1 = cfg.vision.red_hsv_lower1
+RED_HSV_UPPER1 = cfg.vision.red_hsv_upper1
+RED_HSV_LOWER2 = cfg.vision.red_hsv_lower2
+RED_HSV_UPPER2 = cfg.vision.red_hsv_upper2
+HP_BAR_MIN_W = cfg.vision.hp_bar_min_w
+HP_BAR_MAX_W = cfg.vision.hp_bar_max_w
+HP_BAR_MIN_H = cfg.vision.hp_bar_min_h
+HP_BAR_MAX_H = cfg.vision.hp_bar_max_h
+HP_BAR_MIN_ASPECT = cfg.vision.hp_bar_min_aspect
+HP_BAR_MIN_SOLIDITY = cfg.vision.hp_bar_min_solidity
+HP_BAR_MIN_FILL = cfg.vision.hp_bar_min_fill
+HP_BAR_BODY_OFFSET = cfg.vision.hp_bar_body_offset
+HP_BAR_BODY_HEIGHT = cfg.vision.hp_bar_body_height
+HP_BAR_DEDUP_DIST = cfg.vision.hp_bar_dedup_dist
+HP_BAR_CONFIRM_FRAMES = cfg.vision.hp_bar_confirm_frames
+OWN_HP_HSV_LOWER = cfg.vision.own_hp_hsv_lower
+OWN_HP_HSV_UPPER = cfg.vision.own_hp_hsv_upper
+OWN_HP_ROI_W = cfg.vision.own_hp_roi_w
+OWN_HP_ROI_H = cfg.vision.own_hp_roi_h
+GAS_HSV_LOWER = cfg.vision.gas_hsv_lower
+GAS_HSV_UPPER = cfg.vision.gas_hsv_upper
+GAS_EDGE_MARGIN = cfg.vision.gas_edge_margin
+GAS_MIN_AREA = cfg.vision.gas_min_area
+SCREEN_EDGE_MARGIN = cfg.vision.screen_edge_margin
+UI_TOP_MARGIN = cfg.vision.ui_top_margin
+UI_BOTTOM_MARGIN = cfg.vision.ui_bottom_margin
+SELF_EXCLUSION_RADIUS = cfg.vision.self_exclusion_radius
+TRACK_MAX_AGE = cfg.vision.track_max_age
+TRACK_IOU_THRESH = cfg.vision.track_iou_thresh
+TRACK_DIST_THRESH = cfg.vision.track_dist_thresh
+TRACK_MIN_CONFIDENCE = cfg.vision.track_min_confidence
+PROCESS_SCALE = cfg.vision.process_scale
+
+# Navigation
+GRID_CELL = cfg.nav.grid_cell
+ENEMY_COST_RADIUS = cfg.nav.enemy_cost_radius
+ENEMY_COST = cfg.nav.enemy_cost
+WALL_COST = cfg.nav.wall_cost
+WALL_REPEL_RADIUS = cfg.nav.wall_repel_radius
+ASTAR_STRAIGHT_COST = cfg.nav.astar_straight_cost
+ASTAR_DIAGONAL_COST = cfg.nav.astar_diagonal_cost
+ENEMY_EXTRAPOLATE_FRAMES = cfg.nav.enemy_extrapolate_frames
+ASTAR_MAX_EXPANSIONS = cfg.nav.astar_max_expansions
+
+# Combat
+DISTANCE_THRESHOLD = cfg.combat.distance_threshold
+KITE_RETREAT_DIST = cfg.combat.kite_retreat_dist
+HYSTERESIS = cfg.combat.hysteresis
+KITE_SWITCH_INTERVAL = cfg.combat.kite_switch_interval
+KITE_ANGLE_OFFSET = cfg.combat.kite_angle_offset
+KITE_OPTIMAL_DIST = cfg.combat.kite_optimal_dist
+ATTACK_COOLDOWN = cfg.combat.attack_cooldown
+ULT_COOLDOWN = cfg.combat.ult_cooldown
+PATROL_INTERVAL = cfg.combat.patrol_interval
+PATROL_MIN_DIST = cfg.combat.patrol_min_dist
+PATROL_MAX_DIST = cfg.combat.patrol_max_dist
+MIN_DELAY = cfg.combat.min_delay
+MAX_DELAY = cfg.combat.max_delay
+TARGET_FPS = cfg.combat.target_fps
+LOW_HP_THRESHOLD = cfg.combat.low_hp_threshold
+HEAL_PICKUP_THRESHOLD = cfg.combat.heal_pickup_threshold
+
+# Input
+MOVEMENT_KEYS = cfg.input.movement_keys
+ATTACK_KEY = cfg.input.attack_key
+ULT_KEY = cfg.input.ult_key
+HYSTERESIS_DEG = cfg.input.hysteresis_deg
+
+# Legacy V2_* aliases (kept so tests/old code still import cleanly)
+V2_GRID_CELL = GRID_CELL
+V2_MAX_AGE = TRACK_MAX_AGE
+V2_IOU_THRESH = TRACK_IOU_THRESH
+V2_ENEMY_COST_RADIUS = ENEMY_COST_RADIUS
+V2_ENEMY_COST = ENEMY_COST
+V2_WALL_COST = WALL_COST
+V2_ASTAR_STRAIGHT_COST = ASTAR_STRAIGHT_COST
+V2_ASTAR_DIAGONAL_COST = ASTAR_DIAGONAL_COST
+V2_TRACK_MAX_AGE = TRACK_MAX_AGE
+V2_TRACK_IOU_THRESH = TRACK_IOU_THRESH
+
+# Template matching — kept for optional wall/crate/potion PNG overlays
 ASSETS_DIR = "assets"
-TEMPLATE_THRESHOLD = 0.65      # 0.0–1.0, raise if too many false positives
-TEMPLATE_NAMES = ["wall", "wall1", "crate", "potion"]   # expected PNG files
-
-# =============================================================================
-# Input Keys
-# =============================================================================
-MOVEMENT_KEYS = ["w", "a", "s", "d"]
-ATTACK_KEY = "space"
-ULT_KEY = "q"
-
-# =============================================================================
-# Patrol / Wander Behaviour
-# =============================================================================
-PATROL_INTERVAL = 2.0          # seconds before picking new wander point
-PATROL_MIN_DIST = 300          # px ahead
-PATROL_MAX_DIST = 500
-PATROL_ANGLE_SPREAD = 60       # ±degrees relative to current "forward"
-
-# =============================================================================
-# Kiting Behaviour
-# =============================================================================
-KITE_SWITCH_INTERVAL = 2.0     # seconds before flipping left/right orbit
-KITE_ANGLE_OFFSET = 55         # smaller orbit angle = tighter circle around enemy
-KITE_PERP_WEIGHT = 0.85        # mostly strafe, less retreat
-KITE_RETREAT_WEIGHT = 0.15
-KITE_OPTIMAL_DIST = 110        # desired orbit radius — stay close to enemy
-
-# =============================================================================
-# Wall Avoidance (legacy simple shift) + Force Field (new)
-# =============================================================================
-WALL_BLOCK_RADIUS = 180        # px — if wall is this close and in front, sidestep
-WALL_AVOID_SHIFT = 250         # px — how far sideways to nudge target to bypass wall
-WALL_REPEL_RADIUS = 220        # px — force-field starts acting this close
-WALL_REPEL_STRENGTH = 400.0    # magnitude of wall repulsion vector
-
-# =============================================================================
-# Danger / Gas Avoidance
-# =============================================================================
-GAS_REPEL_STRENGTH = 600.0     # stronger than walls because gas = death
-DANGER_REPEL_RADIUS = 450      # radius where gas starts pushing the bot away
-
-# =============================================================================
-# Smooth Steering
-# =============================================================================
-SMOOTH_FACTOR = 0.30             # 0..1, higher = faster response but more jitter
-HYSTERESIS_DEG = 12             # degrees of hysteresis at WASD sector boundaries
-
-# =============================================================================
-# Ult Button (placeholder — calibrate later)
-# =============================================================================
-ULT_REGION = (1700, 900, 1880, 1040)
-ULT_HSV_LOWER = np.array([10, 150, 150], dtype=np.uint8)
-ULT_HSV_UPPER = np.array([30, 255, 255], dtype=np.uint8)
-ULT_MIN_PIXELS = 500
-
-# =============================================================================
-# Timing & Performance
-# =============================================================================
-TARGET_FPS = 25
-MIN_DELAY = 0.010   # 10 ms
-MAX_DELAY = 0.030   # 30 ms
-ATTACK_COOLDOWN = 0.08
-ULT_COOLDOWN = 0.5
-
-
-# =============================================================================
-# Vision v2 — Multi-cue silhouette + optical flow tracker
-# =============================================================================
-V2_GRID_CELL = 40                       # размер ячейки occupancy grid (px)
-
-# Silhouette detection
-V2_SILHOUETTE_MIN_AREA = 120            # мин площадь контура тёмного силуэта
-V2_SILHOUETTE_MAX_AREA = 6000
-V2_ASPECT_MIN = 0.4                     # h/w — brawler'ы выше чем шире
-V2_ASPECT_MAX = 2.2
-V2_FOOT_OFFSET_PX = 30                  # насколько ниже центра смотреть foot circle
-
-# Shadow detection (fallback)
-V2_SHADOW_HSV_LOWER = np.array([0, 0, 0], dtype=np.uint8)
-V2_SHADOW_HSV_UPPER = np.array([180, 80, 80], dtype=np.uint8)   # тёмное, ненасыщенное
-V2_SHADOW_MIN_AREA = 80
-V2_SHADOW_MAX_AREA = 4000
-
-# Tracker
-V2_TRACK_MAX_AGE = 4                    # кадров пропуска прежде чем трек удалится
-V2_TRACK_IOU_THRESH = 0.25              # порог пересечения для матчинга
-
-# Optical flow (Farneback)
-V2_FLOW_WIN_SIZE = 15
-V2_FLOW_PYR_SCALE = 0.5
-V2_FLOW_LEVELS = 3
-
-# =============================================================================
-# Navigator v2 — Grid A* + tactical evaluation
-# =============================================================================
-V2_WALL_COST = 3                        # вес стены в grid (>=3 = непроходимо)
-V2_ENEMY_COST = 2                       # вес вражеской зоны
-V2_ENEMY_COST_RADIUS = 80              # px — радиус "дорогих" клеток вокруг врага
-V2_ASTAR_STRAIGHT_COST = 10             # стоимость прямого шага в grid
-V2_ASTAR_DIAGONAL_COST = 14             # ~sqrt(2)*10, для octile distance heuristic
+TEMPLATE_THRESHOLD = 0.7
+TEMPLATE_NAMES = ["wall", "wall1", "crate", "potion"]

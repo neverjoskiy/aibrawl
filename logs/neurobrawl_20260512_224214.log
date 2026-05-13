@@ -1,0 +1,19 @@
+[2026-05-12 22:42:14,304] [INFO] [neurobrawl] Starting NeuroBrawl. ESC in debug window / Ctrl+C in terminal to quit.
+[2026-05-12 22:42:14,305] [INFO] [neurobrawl] Focused emulator window (hwnd=263752).
+[2026-05-12 22:42:16,711] [INFO] [neurobrawl] state=patrol wp=(1220, 860) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=100 gas=3 fps=5.7
+[2026-05-12 22:42:18,799] [INFO] [neurobrawl] state=chase wp=(340, 860) enemies=2 tracks=2 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.5
+[2026-05-12 22:42:20,864] [INFO] [neurobrawl] state=patrol wp=(1140, 700) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=100 gas=0 fps=10.0
+[2026-05-12 22:42:22,948] [INFO] [neurobrawl] state=chase wp=(1380, 780) enemies=1 tracks=1 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.4
+[2026-05-12 22:42:24,975] [INFO] [neurobrawl] state=chase wp=(340, 860) enemies=2 tracks=2 walls=0 crates=0 pots=0 hp=100 gas=0 fps=10.5
+[2026-05-12 22:42:27,012] [INFO] [neurobrawl] state=patrol wp=(860, 220) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.4
+[2026-05-12 22:42:29,054] [INFO] [neurobrawl] state=patrol wp=(980, 300) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=100 gas=0 fps=10.0
+[2026-05-12 22:42:31,126] [INFO] [neurobrawl] state=retreat wp=(1420, 300) enemies=8 tracks=8 walls=0 crates=0 pots=0 hp=28 gas=0 fps=10.2
+[2026-05-12 22:42:33,142] [INFO] [neurobrawl] state=retreat wp=(1420, 300) enemies=3 tracks=3 walls=0 crates=0 pots=0 hp=18 gas=0 fps=10.4
+[2026-05-12 22:42:35,206] [INFO] [neurobrawl] state=retreat wp=(1420, 300) enemies=4 tracks=4 walls=0 crates=0 pots=0 hp=10 gas=0 fps=10.6
+[2026-05-12 22:42:37,216] [INFO] [neurobrawl] state=fight wp=(1020, 740) enemies=22 tracks=22 walls=0 crates=0 pots=0 hp=100 gas=0 fps=10.0
+[2026-05-12 22:42:39,300] [INFO] [neurobrawl] state=fight wp=(980, 340) enemies=19 tracks=19 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.8
+[2026-05-12 22:42:41,313] [INFO] [neurobrawl] state=fight wp=(780, 420) enemies=28 tracks=28 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.3
+[2026-05-12 22:42:43,396] [INFO] [neurobrawl] state=fight wp=(780, 660) enemies=44 tracks=44 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.9
+[2026-05-12 22:42:45,399] [INFO] [neurobrawl] state=retreat wp=(740, 860) enemies=6 tracks=6 walls=0 crates=0 pots=0 hp=23 gas=0 fps=10.2
+[2026-05-12 22:42:47,447] [INFO] [neurobrawl] state=fight wp=(1100, 380) enemies=7 tracks=7 walls=0 crates=0 pots=0 hp=100 gas=0 fps=10.1
+[2026-05-12 22:42:49,501] [INFO] [neurobrawl] state=fight wp=(820, 380) enemies=2 tracks=2 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.0

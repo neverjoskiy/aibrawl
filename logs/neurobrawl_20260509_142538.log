@@ -1,0 +1,261 @@
+[2026-05-09 14:25:38,763] [INFO] [neurobrawl] Starting unified mode...
+[2026-05-09 14:25:38,763] [INFO] [neurobrawl] Press ESC in the debug window to quit safely.
+[2026-05-09 14:25:38,962] [DEBUG] [neurobrawl] CAP:23ms DET:98ms BRAIN:8ms EXEC:14ms DRAW:10ms TOT:154ms
+[2026-05-09 14:25:39,467] [DEBUG] [neurobrawl] CAP:17ms DET:424ms BRAIN:10ms EXEC:6ms DRAW:10ms TOT:467ms
+[2026-05-09 14:25:39,921] [DEBUG] [neurobrawl] CAP:18ms DET:395ms BRAIN:8ms EXEC:9ms DRAW:9ms TOT:440ms
+[2026-05-09 14:25:39,933] [WARNING] [neurobrawl] Low FPS (2.7) — templates disabled until recovery
+[2026-05-09 14:25:40,414] [DEBUG] [neurobrawl] CAP:26ms DET:416ms BRAIN:8ms EXEC:14ms DRAW:10ms TOT:474ms
+[2026-05-09 14:25:40,894] [DEBUG] [neurobrawl] CAP:26ms DET:418ms BRAIN:8ms EXEC:0ms DRAW:10ms TOT:462ms
+[2026-05-09 14:25:40,898] [INFO] [neurobrawl] state=chase wp=(1620, 140) enemies=2 tracks=95 walls=0 crates=0 pots=0 hp=100 gas=4
+[2026-05-09 14:25:41,359] [DEBUG] [neurobrawl] CAP:15ms DET:409ms BRAIN:8ms EXEC:9ms DRAW:9ms TOT:450ms
+[2026-05-09 14:25:41,364] [WARNING] [neurobrawl] Low FPS (2.1) — templates disabled until recovery
+[2026-05-09 14:25:41,840] [DEBUG] [neurobrawl] CAP:24ms DET:416ms BRAIN:8ms EXEC:4ms DRAW:10ms TOT:461ms
+[2026-05-09 14:25:42,331] [DEBUG] [neurobrawl] CAP:21ms DET:430ms BRAIN:8ms EXEC:0ms DRAW:9ms TOT:469ms
+[2026-05-09 14:25:42,813] [DEBUG] [neurobrawl] CAP:24ms DET:408ms BRAIN:7ms EXEC:11ms DRAW:9ms TOT:460ms
+[2026-05-09 14:25:42,817] [WARNING] [neurobrawl] Low FPS (2.1) — templates disabled until recovery
+[2026-05-09 14:25:43,320] [DEBUG] [neurobrawl] CAP:23ms DET:442ms BRAIN:8ms EXEC:5ms DRAW:10ms TOT:487ms
+[2026-05-09 14:25:43,324] [INFO] [neurobrawl] state=chase wp=(1620, 140) enemies=2 tracks=168 walls=0 crates=0 pots=0 hp=100 gas=1
+[2026-05-09 14:25:43,801] [DEBUG] [neurobrawl] CAP:16ms DET:432ms BRAIN:7ms EXEC:2ms DRAW:10ms TOT:467ms
+[2026-05-09 14:25:44,283] [DEBUG] [neurobrawl] CAP:25ms DET:422ms BRAIN:7ms EXEC:0ms DRAW:10ms TOT:465ms
+[2026-05-09 14:25:44,286] [WARNING] [neurobrawl] Low FPS (2.0) — templates disabled until recovery
+[2026-05-09 14:25:44,774] [DEBUG] [neurobrawl] CAP:20ms DET:433ms BRAIN:3ms EXEC:6ms DRAW:10ms TOT:472ms
+[2026-05-09 14:25:45,248] [DEBUG] [neurobrawl] CAP:13ms DET:431ms BRAIN:4ms EXEC:0ms DRAW:11ms TOT:458ms
+[2026-05-09 14:25:45,734] [DEBUG] [neurobrawl] CAP:15ms DET:436ms BRAIN:4ms EXEC:0ms DRAW:10ms TOT:465ms
+[2026-05-09 14:25:45,737] [WARNING] [neurobrawl] Low FPS (2.1) — templates disabled until recovery
+[2026-05-09 14:25:45,737] [INFO] [neurobrawl] state=chase wp=(1260, 500) enemies=13 tracks=342 walls=0 crates=0 pots=0 hp=100 gas=1
+[2026-05-09 14:25:46,242] [DEBUG] [neurobrawl] CAP:16ms DET:452ms BRAIN:4ms EXEC:12ms DRAW:10ms TOT:494ms
+[2026-05-09 14:25:46,737] [DEBUG] [neurobrawl] CAP:24ms DET:439ms BRAIN:4ms EXEC:0ms DRAW:10ms TOT:477ms
+[2026-05-09 14:25:46,738] [WARNING] [neurobrawl] Low FPS (2.0) — templates disabled until recovery
+[2026-05-09 14:25:47,229] [DEBUG] [neurobrawl] CAP:21ms DET:439ms BRAIN:4ms EXEC:11ms DRAW:10ms TOT:485ms
+[2026-05-09 14:25:47,698] [DEBUG] [neurobrawl] CAP:14ms DET:426ms BRAIN:4ms EXEC:0ms DRAW:10ms TOT:455ms
+[2026-05-09 14:25:48,177] [DEBUG] [neurobrawl] CAP:16ms DET:438ms BRAIN:4ms EXEC:0ms DRAW:10ms TOT:468ms
+[2026-05-09 14:25:48,180] [WARNING] [neurobrawl] Low FPS (2.1) — templates disabled until recovery
+[2026-05-09 14:25:48,180] [INFO] [neurobrawl] state=chase wp=(1260, 540) enemies=17 tracks=391 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:48,670] [DEBUG] [neurobrawl] CAP:18ms DET:437ms BRAIN:3ms EXEC:2ms DRAW:10ms TOT:471ms
+[2026-05-09 14:25:49,171] [DEBUG] [neurobrawl] CAP:16ms DET:457ms BRAIN:4ms EXEC:0ms DRAW:10ms TOT:488ms
+[2026-05-09 14:25:49,678] [DEBUG] [neurobrawl] CAP:21ms DET:458ms BRAIN:4ms EXEC:1ms DRAW:10ms TOT:493ms
+[2026-05-09 14:25:49,682] [WARNING] [neurobrawl] Low FPS (2.0) — templates disabled until recovery
+[2026-05-09 14:25:50,191] [DEBUG] [neurobrawl] CAP:19ms DET:457ms BRAIN:4ms EXEC:7ms DRAW:11ms TOT:498ms
+[2026-05-09 14:25:50,195] [INFO] [neurobrawl] state=chase wp=(1220, 620) enemies=37 tracks=480 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:50,712] [DEBUG] [neurobrawl] CAP:16ms DET:472ms BRAIN:4ms EXEC:7ms DRAW:11ms TOT:510ms
+[2026-05-09 14:25:50,716] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:51,245] [DEBUG] [neurobrawl] CAP:17ms DET:471ms BRAIN:4ms EXEC:6ms DRAW:11ms TOT:509ms
+[2026-05-09 14:25:51,776] [DEBUG] [neurobrawl] CAP:19ms DET:473ms BRAIN:4ms EXEC:1ms DRAW:12ms TOT:509ms
+[2026-05-09 14:25:51,777] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:52,286] [DEBUG] [neurobrawl] CAP:13ms DET:451ms BRAIN:5ms EXEC:13ms DRAW:11ms TOT:493ms
+[2026-05-09 14:25:52,291] [INFO] [neurobrawl] state=chase wp=(1220, 660) enemies=61 tracks=506 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:52,820] [DEBUG] [neurobrawl] CAP:23ms DET:466ms BRAIN:5ms EXEC:11ms DRAW:11ms TOT:515ms
+[2026-05-09 14:25:52,824] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:53,340] [DEBUG] [neurobrawl] CAP:14ms DET:474ms BRAIN:5ms EXEC:2ms DRAW:11ms TOT:507ms
+[2026-05-09 14:25:53,879] [DEBUG] [neurobrawl] CAP:17ms DET:481ms BRAIN:6ms EXEC:0ms DRAW:11ms TOT:516ms
+[2026-05-09 14:25:53,883] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:54,433] [DEBUG] [neurobrawl] CAP:20ms DET:488ms BRAIN:6ms EXEC:14ms DRAW:11ms TOT:540ms
+[2026-05-09 14:25:54,437] [INFO] [neurobrawl] state=chase wp=(1220, 580) enemies=92 tracks=590 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:54,994] [DEBUG] [neurobrawl] CAP:23ms DET:501ms BRAIN:5ms EXEC:2ms DRAW:12ms TOT:543ms
+[2026-05-09 14:25:54,997] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:25:55,555] [DEBUG] [neurobrawl] CAP:19ms DET:496ms BRAIN:5ms EXEC:8ms DRAW:13ms TOT:540ms
+[2026-05-09 14:25:56,118] [DEBUG] [neurobrawl] CAP:24ms DET:505ms BRAIN:6ms EXEC:0ms DRAW:12ms TOT:547ms
+[2026-05-09 14:25:56,121] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:25:56,674] [DEBUG] [neurobrawl] CAP:24ms DET:489ms BRAIN:6ms EXEC:14ms DRAW:12ms TOT:544ms
+[2026-05-09 14:25:56,676] [INFO] [neurobrawl] state=chase wp=(1220, 700) enemies=126 tracks=599 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:57,195] [DEBUG] [neurobrawl] CAP:19ms DET:465ms BRAIN:6ms EXEC:10ms DRAW:12ms TOT:513ms
+[2026-05-09 14:25:57,200] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:57,755] [DEBUG] [neurobrawl] CAP:20ms DET:489ms BRAIN:6ms EXEC:14ms DRAW:12ms TOT:541ms
+[2026-05-09 14:25:58,291] [DEBUG] [neurobrawl] CAP:14ms DET:490ms BRAIN:7ms EXEC:1ms DRAW:12ms TOT:523ms
+[2026-05-09 14:25:58,294] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:25:58,848] [DEBUG] [neurobrawl] CAP:17ms DET:498ms BRAIN:7ms EXEC:4ms DRAW:12ms TOT:537ms
+[2026-05-09 14:25:58,849] [INFO] [neurobrawl] state=chase wp=(1220, 660) enemies=152 tracks=555 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:25:59,369] [DEBUG] [neurobrawl] CAP:20ms DET:463ms BRAIN:6ms EXEC:13ms DRAW:12ms TOT:513ms
+[2026-05-09 14:25:59,373] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:25:59,929] [DEBUG] [neurobrawl] CAP:23ms DET:496ms BRAIN:7ms EXEC:5ms DRAW:12ms TOT:542ms
+[2026-05-09 14:26:00,485] [DEBUG] [neurobrawl] CAP:19ms DET:508ms BRAIN:7ms EXEC:0ms DRAW:12ms TOT:547ms
+[2026-05-09 14:26:00,489] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:01,036] [DEBUG] [neurobrawl] CAP:23ms DET:495ms BRAIN:7ms EXEC:4ms DRAW:12ms TOT:542ms
+[2026-05-09 14:26:01,040] [INFO] [neurobrawl] state=chase wp=(1180, 660) enemies=189 tracks=528 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:01,584] [DEBUG] [neurobrawl] CAP:18ms DET:491ms BRAIN:7ms EXEC:9ms DRAW:12ms TOT:538ms
+[2026-05-09 14:26:01,587] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:02,145] [DEBUG] [neurobrawl] CAP:25ms DET:497ms BRAIN:8ms EXEC:3ms DRAW:13ms TOT:546ms
+[2026-05-09 14:26:02,703] [DEBUG] [neurobrawl] CAP:29ms DET:493ms BRAIN:11ms EXEC:0ms DRAW:13ms TOT:546ms
+[2026-05-09 14:26:02,707] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:03,279] [DEBUG] [neurobrawl] CAP:27ms DET:502ms BRAIN:10ms EXEC:8ms DRAW:14ms TOT:560ms
+[2026-05-09 14:26:03,282] [INFO] [neurobrawl] state=chase wp=(1140, 780) enemies=262 tracks=559 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:03,852] [DEBUG] [neurobrawl] CAP:16ms DET:517ms BRAIN:9ms EXEC:6ms DRAW:13ms TOT:561ms
+[2026-05-09 14:26:03,855] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:04,439] [DEBUG] [neurobrawl] CAP:23ms DET:520ms BRAIN:10ms EXEC:2ms DRAW:14ms TOT:569ms
+[2026-05-09 14:26:05,007] [DEBUG] [neurobrawl] CAP:19ms DET:516ms BRAIN:10ms EXEC:0ms DRAW:14ms TOT:559ms
+[2026-05-09 14:26:05,010] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:05,627] [DEBUG] [neurobrawl] CAP:28ms DET:538ms BRAIN:11ms EXEC:6ms DRAW:14ms TOT:597ms
+[2026-05-09 14:26:05,630] [INFO] [neurobrawl] state=chase wp=(1180, 700) enemies=348 tracks=641 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:06,227] [DEBUG] [neurobrawl] CAP:26ms DET:529ms BRAIN:11ms EXEC:5ms DRAW:15ms TOT:586ms
+[2026-05-09 14:26:06,231] [WARNING] [neurobrawl] Low FPS (1.6) — templates disabled until recovery
+[2026-05-09 14:26:06,840] [DEBUG] [neurobrawl] CAP:19ms DET:539ms BRAIN:13ms EXEC:7ms DRAW:14ms TOT:592ms
+[2026-05-09 14:26:07,428] [DEBUG] [neurobrawl] CAP:30ms DET:518ms BRAIN:13ms EXEC:0ms DRAW:15ms TOT:576ms
+[2026-05-09 14:26:07,432] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:08,042] [DEBUG] [neurobrawl] CAP:27ms DET:539ms BRAIN:13ms EXEC:6ms DRAW:15ms TOT:601ms
+[2026-05-09 14:26:08,045] [INFO] [neurobrawl] state=chase wp=(1180, 700) enemies=394 tracks=669 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:08,642] [DEBUG] [neurobrawl] CAP:18ms DET:526ms BRAIN:12ms EXEC:7ms DRAW:15ms TOT:578ms
+[2026-05-09 14:26:08,645] [WARNING] [neurobrawl] Low FPS (1.6) — templates disabled until recovery
+[2026-05-09 14:26:09,228] [DEBUG] [neurobrawl] CAP:16ms DET:528ms BRAIN:12ms EXEC:6ms DRAW:14ms TOT:576ms
+[2026-05-09 14:26:09,827] [DEBUG] [neurobrawl] CAP:26ms DET:530ms BRAIN:12ms EXEC:0ms DRAW:15ms TOT:583ms
+[2026-05-09 14:26:09,830] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:10,416] [DEBUG] [neurobrawl] CAP:25ms DET:517ms BRAIN:13ms EXEC:2ms DRAW:15ms TOT:572ms
+[2026-05-09 14:26:10,419] [INFO] [neurobrawl] state=chase wp=(1180, 700) enemies=429 tracks=683 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:11,017] [DEBUG] [neurobrawl] CAP:25ms DET:525ms BRAIN:14ms EXEC:6ms DRAW:15ms TOT:585ms
+[2026-05-09 14:26:11,020] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:11,617] [DEBUG] [neurobrawl] CAP:20ms DET:525ms BRAIN:13ms EXEC:8ms DRAW:15ms TOT:581ms
+[2026-05-09 14:26:12,198] [DEBUG] [neurobrawl] CAP:17ms DET:510ms BRAIN:14ms EXEC:0ms DRAW:16ms TOT:557ms
+[2026-05-09 14:26:12,201] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:12,790] [DEBUG] [neurobrawl] CAP:25ms DET:514ms BRAIN:13ms EXEC:4ms DRAW:15ms TOT:571ms
+[2026-05-09 14:26:12,794] [INFO] [neurobrawl] state=chase wp=(1180, 700) enemies=438 tracks=666 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:13,377] [DEBUG] [neurobrawl] CAP:23ms DET:515ms BRAIN:13ms EXEC:4ms DRAW:15ms TOT:571ms
+[2026-05-09 14:26:13,381] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:13,965] [DEBUG] [neurobrawl] CAP:21ms DET:512ms BRAIN:13ms EXEC:7ms DRAW:16ms TOT:568ms
+[2026-05-09 14:26:14,549] [DEBUG] [neurobrawl] CAP:18ms DET:517ms BRAIN:12ms EXEC:0ms DRAW:15ms TOT:563ms
+[2026-05-09 14:26:14,553] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:15,152] [DEBUG] [neurobrawl] CAP:27ms DET:520ms BRAIN:12ms EXEC:13ms DRAW:15ms TOT:588ms
+[2026-05-09 14:26:15,155] [INFO] [neurobrawl] state=chase wp=(1140, 700) enemies=438 tracks=628 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:15,738] [DEBUG] [neurobrawl] CAP:27ms DET:516ms BRAIN:13ms EXEC:3ms DRAW:15ms TOT:574ms
+[2026-05-09 14:26:15,747] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:16,325] [DEBUG] [neurobrawl] CAP:20ms DET:513ms BRAIN:13ms EXEC:6ms DRAW:15ms TOT:567ms
+[2026-05-09 14:26:16,855] [DEBUG] [neurobrawl] CAP:19ms DET:487ms BRAIN:0ms EXEC:0ms DRAW:15ms TOT:521ms
+[2026-05-09 14:26:16,858] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:17,398] [DEBUG] [neurobrawl] CAP:28ms DET:483ms BRAIN:0ms EXEC:0ms DRAW:16ms TOT:527ms
+[2026-05-09 14:26:17,402] [INFO] [neurobrawl] state=in_menu wp=None enemies=468 tracks=619 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:17,948] [DEBUG] [neurobrawl] CAP:29ms DET:486ms BRAIN:0ms EXEC:0ms DRAW:16ms TOT:531ms
+[2026-05-09 14:26:17,969] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:18,483] [DEBUG] [neurobrawl] CAP:30ms DET:458ms BRAIN:0ms EXEC:0ms DRAW:17ms TOT:505ms
+[2026-05-09 14:26:19,069] [DEBUG] [neurobrawl] CAP:27ms DET:445ms BRAIN:14ms EXEC:1ms DRAW:15ms TOT:502ms
+[2026-05-09 14:26:19,070] [WARNING] [neurobrawl] Low FPS (1.8) — templates disabled until recovery
+[2026-05-09 14:26:19,587] [DEBUG] [neurobrawl] CAP:17ms DET:474ms BRAIN:0ms EXEC:0ms DRAW:15ms TOT:506ms
+[2026-05-09 14:26:19,591] [INFO] [neurobrawl] state=in_menu wp=None enemies=437 tracks=659 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:20,118] [DEBUG] [neurobrawl] CAP:23ms DET:473ms BRAIN:0ms EXEC:0ms DRAW:16ms TOT:513ms
+[2026-05-09 14:26:20,141] [WARNING] [neurobrawl] Low FPS (1.9) — templates disabled until recovery
+[2026-05-09 14:26:20,675] [DEBUG] [neurobrawl] CAP:17ms DET:493ms BRAIN:0ms EXEC:0ms DRAW:15ms TOT:525ms
+[2026-05-09 14:26:21,316] [DEBUG] [neurobrawl] CAP:19ms DET:452ms BRAIN:14ms EXEC:0ms DRAW:15ms TOT:500ms
+[2026-05-09 14:26:21,341] [WARNING] [neurobrawl] Low FPS (1.7) — templates disabled until recovery
+[2026-05-09 14:26:21,862] [DEBUG] [neurobrawl] CAP:23ms DET:436ms BRAIN:12ms EXEC:15ms DRAW:15ms TOT:501ms
+[2026-05-09 14:26:21,880] [INFO] [neurobrawl] state=chase wp=(1100, 740) enemies=405 tracks=721 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:22,555] [DEBUG] [neurobrawl] CAP:28ms DET:550ms BRAIN:57ms EXEC:5ms DRAW:15ms TOT:655ms
+[2026-05-09 14:26:22,581] [WARNING] [neurobrawl] Low FPS (1.6) — templates disabled until recovery
+[2026-05-09 14:26:23,156] [DEBUG] [neurobrawl] CAP:25ms DET:455ms BRAIN:54ms EXEC:6ms DRAW:16ms TOT:557ms
+[2026-05-09 14:26:23,807] [DEBUG] [neurobrawl] CAP:16ms DET:540ms BRAIN:57ms EXEC:0ms DRAW:16ms TOT:629ms
+[2026-05-09 14:26:23,811] [WARNING] [neurobrawl] Low FPS (1.6) — templates disabled until recovery
+[2026-05-09 14:26:24,490] [DEBUG] [neurobrawl] CAP:24ms DET:559ms BRAIN:57ms EXEC:13ms DRAW:17ms TOT:670ms
+[2026-05-09 14:26:24,493] [INFO] [neurobrawl] state=fight wp=(1020, 620) enemies=487 tracks=1007 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:25,197] [DEBUG] [neurobrawl] CAP:19ms DET:594ms BRAIN:60ms EXEC:1ms DRAW:17ms TOT:692ms
+[2026-05-09 14:26:25,200] [WARNING] [neurobrawl] Low FPS (1.4) — templates disabled until recovery
+[2026-05-09 14:26:25,931] [DEBUG] [neurobrawl] CAP:14ms DET:618ms BRAIN:59ms EXEC:5ms DRAW:17ms TOT:713ms
+[2026-05-09 14:26:26,706] [DEBUG] [neurobrawl] CAP:15ms DET:658ms BRAIN:63ms EXEC:0ms DRAW:18ms TOT:755ms
+[2026-05-09 14:26:26,710] [WARNING] [neurobrawl] Low FPS (1.3) — templates disabled until recovery
+[2026-05-09 14:26:26,710] [INFO] [neurobrawl] state=fight wp=(1020, 620) enemies=595 tracks=1244 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:27,466] [DEBUG] [neurobrawl] CAP:24ms DET:625ms BRAIN:61ms EXEC:10ms DRAW:18ms TOT:738ms
+[2026-05-09 14:26:28,247] [DEBUG] [neurobrawl] CAP:17ms DET:667ms BRAIN:61ms EXEC:0ms DRAW:19ms TOT:765ms
+[2026-05-09 14:26:28,251] [WARNING] [neurobrawl] Low FPS (1.3) — templates disabled until recovery
+[2026-05-09 14:26:29,056] [DEBUG] [neurobrawl] CAP:20ms DET:684ms BRAIN:60ms EXEC:4ms DRAW:21ms TOT:789ms
+[2026-05-09 14:26:29,059] [INFO] [neurobrawl] state=fight wp=(1020, 620) enemies=705 tracks=1399 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:29,842] [DEBUG] [neurobrawl] CAP:22ms DET:672ms BRAIN:61ms EXEC:3ms DRAW:20ms TOT:777ms
+[2026-05-09 14:26:29,846] [WARNING] [neurobrawl] Low FPS (1.3) — templates disabled until recovery
+[2026-05-09 14:26:30,670] [DEBUG] [neurobrawl] CAP:20ms DET:699ms BRAIN:63ms EXEC:13ms DRAW:21ms TOT:817ms
+[2026-05-09 14:26:31,520] [DEBUG] [neurobrawl] CAP:24ms DET:722ms BRAIN:62ms EXEC:0ms DRAW:21ms TOT:831ms
+[2026-05-09 14:26:31,525] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:26:31,525] [INFO] [neurobrawl] state=fight wp=(1020, 580) enemies=835 tracks=1555 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:32,391] [DEBUG] [neurobrawl] CAP:23ms DET:727ms BRAIN:63ms EXEC:12ms DRAW:21ms TOT:846ms
+[2026-05-09 14:26:33,259] [DEBUG] [neurobrawl] CAP:16ms DET:736ms BRAIN:67ms EXEC:10ms DRAW:22ms TOT:852ms
+[2026-05-09 14:26:33,262] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:26:34,180] [DEBUG] [neurobrawl] CAP:20ms DET:770ms BRAIN:73ms EXEC:12ms DRAW:23ms TOT:898ms
+[2026-05-09 14:26:34,181] [INFO] [neurobrawl] state=fight wp=(940, 460) enemies=959 tracks=1675 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:35,059] [DEBUG] [neurobrawl] CAP:21ms DET:758ms BRAIN:68ms EXEC:2ms DRAW:22ms TOT:872ms
+[2026-05-09 14:26:35,065] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:35,967] [DEBUG] [neurobrawl] CAP:24ms DET:768ms BRAIN:66ms EXEC:8ms DRAW:23ms TOT:889ms
+[2026-05-09 14:26:36,831] [DEBUG] [neurobrawl] CAP:21ms DET:748ms BRAIN:65ms EXEC:0ms DRAW:22ms TOT:856ms
+[2026-05-09 14:26:36,835] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:36,835] [INFO] [neurobrawl] state=fight wp=(940, 500) enemies=944 tracks=1534 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:37,715] [DEBUG] [neurobrawl] CAP:20ms DET:754ms BRAIN:66ms EXEC:10ms DRAW:23ms TOT:873ms
+[2026-05-09 14:26:38,612] [DEBUG] [neurobrawl] CAP:23ms DET:766ms BRAIN:66ms EXEC:0ms DRAW:23ms TOT:878ms
+[2026-05-09 14:26:38,615] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:39,528] [DEBUG] [neurobrawl] CAP:25ms DET:774ms BRAIN:67ms EXEC:14ms DRAW:22ms TOT:902ms
+[2026-05-09 14:26:39,531] [INFO] [neurobrawl] state=fight wp=(940, 540) enemies=1006 tracks=1536 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:40,462] [DEBUG] [neurobrawl] CAP:20ms DET:791ms BRAIN:70ms EXEC:8ms DRAW:23ms TOT:911ms
+[2026-05-09 14:26:40,465] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:41,342] [DEBUG] [neurobrawl] CAP:21ms DET:739ms BRAIN:68ms EXEC:8ms DRAW:23ms TOT:859ms
+[2026-05-09 14:26:42,181] [DEBUG] [neurobrawl] CAP:13ms DET:720ms BRAIN:67ms EXEC:0ms DRAW:22ms TOT:822ms
+[2026-05-09 14:26:42,182] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:26:42,182] [INFO] [neurobrawl] state=fight wp=(980, 500) enemies=989 tracks=1473 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:43,022] [DEBUG] [neurobrawl] CAP:24ms DET:704ms BRAIN:69ms EXEC:2ms DRAW:21ms TOT:821ms
+[2026-05-09 14:26:43,881] [DEBUG] [neurobrawl] CAP:24ms DET:724ms BRAIN:69ms EXEC:0ms DRAW:22ms TOT:839ms
+[2026-05-09 14:26:43,884] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:26:44,756] [DEBUG] [neurobrawl] CAP:16ms DET:742ms BRAIN:69ms EXEC:4ms DRAW:22ms TOT:853ms
+[2026-05-09 14:26:44,760] [INFO] [neurobrawl] state=fight wp=(980, 540) enemies=991 tracks=1464 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:45,650] [DEBUG] [neurobrawl] CAP:15ms DET:763ms BRAIN:69ms EXEC:9ms DRAW:22ms TOT:878ms
+[2026-05-09 14:26:45,653] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:46,571] [DEBUG] [neurobrawl] CAP:24ms DET:784ms BRAIN:70ms EXEC:1ms DRAW:23ms TOT:902ms
+[2026-05-09 14:26:47,465] [DEBUG] [neurobrawl] CAP:25ms DET:760ms BRAIN:69ms EXEC:0ms DRAW:23ms TOT:877ms
+[2026-05-09 14:26:47,469] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:47,469] [INFO] [neurobrawl] state=fight wp=(980, 540) enemies=1039 tracks=1512 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:48,360] [DEBUG] [neurobrawl] CAP:24ms DET:746ms BRAIN:72ms EXEC:10ms DRAW:24ms TOT:877ms
+[2026-05-09 14:26:49,233] [DEBUG] [neurobrawl] CAP:20ms DET:740ms BRAIN:70ms EXEC:0ms DRAW:23ms TOT:853ms
+[2026-05-09 14:26:49,237] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:50,133] [DEBUG] [neurobrawl] CAP:23ms DET:748ms BRAIN:70ms EXEC:11ms DRAW:23ms TOT:876ms
+[2026-05-09 14:26:50,134] [INFO] [neurobrawl] state=fight wp=(1020, 460) enemies=1107 tracks=1545 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:50,999] [DEBUG] [neurobrawl] CAP:19ms DET:733ms BRAIN:69ms EXEC:14ms DRAW:22ms TOT:857ms
+[2026-05-09 14:26:51,003] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:51,866] [DEBUG] [neurobrawl] CAP:20ms DET:733ms BRAIN:68ms EXEC:1ms DRAW:23ms TOT:844ms
+[2026-05-09 14:26:52,747] [DEBUG] [neurobrawl] CAP:24ms DET:740ms BRAIN:68ms EXEC:8ms DRAW:23ms TOT:862ms
+[2026-05-09 14:26:52,750] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:52,750] [INFO] [neurobrawl] state=fight wp=(1020, 460) enemies=1055 tracks=1486 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:53,627] [DEBUG] [neurobrawl] CAP:19ms DET:754ms BRAIN:68ms EXEC:6ms DRAW:23ms TOT:870ms
+[2026-05-09 14:26:54,517] [DEBUG] [neurobrawl] CAP:17ms DET:767ms BRAIN:71ms EXEC:1ms DRAW:23ms TOT:878ms
+[2026-05-09 14:26:54,519] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:55,401] [DEBUG] [neurobrawl] CAP:21ms DET:745ms BRAIN:71ms EXEC:13ms DRAW:23ms TOT:873ms
+[2026-05-09 14:26:55,404] [INFO] [neurobrawl] state=fight wp=(860, 500) enemies=1038 tracks=1436 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:56,295] [DEBUG] [neurobrawl] CAP:19ms DET:746ms BRAIN:76ms EXEC:7ms DRAW:23ms TOT:870ms
+[2026-05-09 14:26:56,298] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:57,189] [DEBUG] [neurobrawl] CAP:19ms DET:750ms BRAIN:75ms EXEC:4ms DRAW:24ms TOT:871ms
+[2026-05-09 14:26:58,072] [DEBUG] [neurobrawl] CAP:20ms DET:754ms BRAIN:75ms EXEC:0ms DRAW:24ms TOT:873ms
+[2026-05-09 14:26:58,076] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:26:58,076] [INFO] [neurobrawl] state=fight wp=(860, 500) enemies=1097 tracks=1458 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 14:26:58,963] [DEBUG] [neurobrawl] CAP:26ms DET:750ms BRAIN:72ms EXEC:7ms DRAW:23ms TOT:878ms
+[2026-05-09 14:26:59,862] [DEBUG] [neurobrawl] CAP:18ms DET:770ms BRAIN:74ms EXEC:0ms DRAW:24ms TOT:887ms
+[2026-05-09 14:26:59,865] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:00,750] [DEBUG] [neurobrawl] CAP:23ms DET:752ms BRAIN:72ms EXEC:3ms DRAW:23ms TOT:874ms
+[2026-05-09 14:27:00,753] [INFO] [neurobrawl] state=fight wp=(860, 540) enemies=1100 tracks=1453 walls=0 crates=0 pots=0 hp=86 gas=0
+[2026-05-09 14:27:01,657] [DEBUG] [neurobrawl] CAP:21ms DET:762ms BRAIN:72ms EXEC:7ms DRAW:23ms TOT:884ms
+[2026-05-09 14:27:01,658] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:02,524] [DEBUG] [neurobrawl] CAP:15ms DET:737ms BRAIN:71ms EXEC:5ms DRAW:23ms TOT:851ms
+[2026-05-09 14:27:03,434] [DEBUG] [neurobrawl] CAP:21ms DET:770ms BRAIN:71ms EXEC:0ms DRAW:24ms TOT:886ms
+[2026-05-09 14:27:03,437] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:03,437] [INFO] [neurobrawl] state=fight wp=(900, 620) enemies=1106 tracks=1440 walls=0 crates=0 pots=0 hp=66 gas=0
+[2026-05-09 14:27:04,352] [DEBUG] [neurobrawl] CAP:23ms DET:768ms BRAIN:73ms EXEC:11ms DRAW:24ms TOT:900ms
+[2026-05-09 14:27:05,259] [DEBUG] [neurobrawl] CAP:19ms DET:779ms BRAIN:72ms EXEC:0ms DRAW:23ms TOT:894ms
+[2026-05-09 14:27:05,262] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:06,179] [DEBUG] [neurobrawl] CAP:28ms DET:767ms BRAIN:75ms EXEC:10ms DRAW:24ms TOT:904ms
+[2026-05-09 14:27:06,182] [INFO] [neurobrawl] state=fight wp=(1060, 540) enemies=1128 tracks=1463 walls=0 crates=0 pots=0 hp=65 gas=0
+[2026-05-09 14:27:07,099] [DEBUG] [neurobrawl] CAP:29ms DET:774ms BRAIN:76ms EXEC:2ms DRAW:24ms TOT:905ms
+[2026-05-09 14:27:07,100] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:08,008] [DEBUG] [neurobrawl] CAP:28ms DET:762ms BRAIN:70ms EXEC:7ms DRAW:25ms TOT:892ms
+[2026-05-09 14:27:08,873] [DEBUG] [neurobrawl] CAP:17ms DET:740ms BRAIN:71ms EXEC:0ms DRAW:24ms TOT:852ms
+[2026-05-09 14:27:08,876] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:08,876] [INFO] [neurobrawl] state=fight wp=(1020, 620) enemies=1144 tracks=1456 walls=0 crates=0 pots=0 hp=38 gas=0
+[2026-05-09 14:27:09,769] [DEBUG] [neurobrawl] CAP:24ms DET:746ms BRAIN:74ms EXEC:6ms DRAW:25ms TOT:875ms
+[2026-05-09 14:27:10,623] [DEBUG] [neurobrawl] CAP:21ms DET:764ms BRAIN:34ms EXEC:0ms DRAW:24ms TOT:844ms
+[2026-05-09 14:27:10,624] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:11,438] [DEBUG] [neurobrawl] CAP:18ms DET:731ms BRAIN:32ms EXEC:0ms DRAW:23ms TOT:804ms
+[2026-05-09 14:27:11,440] [INFO] [neurobrawl] state=retreat wp=None enemies=1096 tracks=1384 walls=0 crates=0 pots=0 hp=28 gas=0
+[2026-05-09 14:27:12,231] [DEBUG] [neurobrawl] CAP:19ms DET:713ms BRAIN:30ms EXEC:0ms DRAW:23ms TOT:784ms
+[2026-05-09 14:27:12,235] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:27:13,039] [DEBUG] [neurobrawl] CAP:17ms DET:719ms BRAIN:30ms EXEC:0ms DRAW:23ms TOT:789ms
+[2026-05-09 14:27:13,842] [DEBUG] [neurobrawl] CAP:23ms DET:710ms BRAIN:30ms EXEC:0ms DRAW:23ms TOT:786ms
+[2026-05-09 14:27:13,846] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:27:13,846] [INFO] [neurobrawl] state=retreat wp=None enemies=1041 tracks=1303 walls=0 crates=0 pots=0 hp=21 gas=0
+[2026-05-09 14:27:14,665] [DEBUG] [neurobrawl] CAP:28ms DET:719ms BRAIN:31ms EXEC:0ms DRAW:23ms TOT:800ms
+[2026-05-09 14:27:15,507] [DEBUG] [neurobrawl] CAP:16ms DET:742ms BRAIN:34ms EXEC:0ms DRAW:24ms TOT:817ms
+[2026-05-09 14:27:15,510] [WARNING] [neurobrawl] Low FPS (1.2) — templates disabled until recovery
+[2026-05-09 14:27:16,323] [DEBUG] [neurobrawl] CAP:20ms DET:721ms BRAIN:32ms EXEC:0ms DRAW:23ms TOT:796ms
+[2026-05-09 14:27:16,348] [INFO] [neurobrawl] state=retreat wp=None enemies=1111 tracks=1371 walls=0 crates=0 pots=0 hp=18 gas=0
+[2026-05-09 14:27:17,220] [DEBUG] [neurobrawl] CAP:37ms DET:771ms BRAIN:31ms EXEC:0ms DRAW:22ms TOT:861ms
+[2026-05-09 14:27:17,257] [WARNING] [neurobrawl] Low FPS (1.1) — templates disabled until recovery
+[2026-05-09 14:27:17,832] [DEBUG] [neurobrawl] CAP:22ms DET:482ms BRAIN:31ms EXEC:0ms DRAW:23ms TOT:558ms
+[2026-05-09 14:27:18,714] [DEBUG] [neurobrawl] CAP:23ms DET:791ms BRAIN:31ms EXEC:0ms DRAW:23ms TOT:868ms
+[2026-05-09 14:27:18,717] [WARNING] [neurobrawl] Low FPS (1.4) — templates disabled until recovery
+[2026-05-09 14:27:18,717] [INFO] [neurobrawl] state=retreat wp=None enemies=1099 tracks=1424 walls=0 crates=0 pots=0 hp=29 gas=0
+[2026-05-09 14:27:19,670] [DEBUG] [neurobrawl] CAP:23ms DET:866ms BRAIN:33ms EXEC:0ms DRAW:24ms TOT:946ms

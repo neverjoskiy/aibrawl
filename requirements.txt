@@ -1,4 +1,5 @@
 mss
 numpy
 opencv-python
-pynput
+onnxruntime
+pytest

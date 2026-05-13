@@ -1,0 +1,25 @@
+[2026-05-09 18:01:31,928] [INFO] [neurobrawl] Starting unified mode...
+[2026-05-09 18:01:31,928] [INFO] [neurobrawl] Press ESC in the debug window to quit safely.
+[2026-05-09 18:01:31,950] [INFO] [neurobrawl] Focused emulator window (hwnd=394262).
+[2026-05-09 18:01:34,049] [INFO] [neurobrawl] state=retreat wp=None enemies=34 tracks=91 walls=0 crates=0 pots=0 hp=15 gas=1
+[2026-05-09 18:01:36,092] [INFO] [neurobrawl] state=retreat wp=None enemies=10 tracks=68 walls=0 crates=0 pots=0 hp=11 gas=2
+[2026-05-09 18:01:38,095] [INFO] [neurobrawl] state=retreat wp=None enemies=16 tracks=112 walls=0 crates=0 pots=0 hp=11 gas=2
+[2026-05-09 18:01:40,130] [INFO] [neurobrawl] state=patrol wp=None enemies=0 tracks=8 walls=0 crates=0 pots=0 hp=100 gas=1
+[2026-05-09 18:01:42,155] [INFO] [neurobrawl] state=dead wp=None enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=0 gas=0
+[2026-05-09 18:01:44,184] [INFO] [neurobrawl] state=retreat wp=None enemies=6 tracks=119 walls=0 crates=0 pots=0 hp=33 gas=3
+[2026-05-09 18:01:44,278] [WARNING] [neurobrawl] Low FPS (9.7) — templates disabled until recovery
+[2026-05-09 18:01:45,380] [WARNING] [neurobrawl] Low FPS (9.1) — templates disabled until recovery
+[2026-05-09 18:01:46,247] [INFO] [neurobrawl] state=patrol wp=None enemies=5 tracks=35 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 18:01:46,397] [WARNING] [neurobrawl] Low FPS (9.8) — templates disabled until recovery
+[2026-05-09 18:01:47,420] [WARNING] [neurobrawl] Low FPS (7.8) — templates disabled until recovery
+[2026-05-09 18:01:48,339] [INFO] [neurobrawl] state=chase wp=(1380, 980) enemies=17 tracks=57 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 18:01:48,426] [WARNING] [neurobrawl] Low FPS (8.9) — templates disabled until recovery
+[2026-05-09 18:01:49,461] [WARNING] [neurobrawl] Low FPS (7.7) — templates disabled until recovery
+[2026-05-09 18:01:50,386] [INFO] [neurobrawl] state=chase wp=(1380, 980) enemies=17 tracks=56 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 18:01:50,553] [WARNING] [neurobrawl] Low FPS (9.2) — templates disabled until recovery
+[2026-05-09 18:01:51,628] [WARNING] [neurobrawl] Low FPS (10.2) — templates disabled until recovery
+[2026-05-09 18:01:52,393] [INFO] [neurobrawl] state=chase wp=(1380, 980) enemies=17 tracks=67 walls=0 crates=0 pots=0 hp=100 gas=0
+[2026-05-09 18:01:52,700] [WARNING] [neurobrawl] Low FPS (10.3) — templates disabled until recovery
+[2026-05-09 18:01:53,384] [ERROR] [neurobrawl] Runtime error: OpenCV(4.13.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:2048: error: (-215:Assertion failed) ! _src.empty() in function 'cv::inRange'
+
+[2026-05-09 18:01:53,388] [INFO] [neurobrawl] Clean exit. All keys released.

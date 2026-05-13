@@ -1,0 +1,7 @@
+[2026-05-13 20:40:52,786] [INFO] [neurobrawl] Starting NeuroBrawl. ESC in debug window / Ctrl+C in terminal to quit.
+[2026-05-13 20:40:52,787] [INFO] [neurobrawl] Focused emulator window (hwnd=262424).
+[2026-05-13 20:40:54,845] [INFO] [neurobrawl] state=patrol wp=(700, 580) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=100 gas=3 fps=5.5
+[2026-05-13 20:40:56,913] [INFO] [neurobrawl] state=retreat wp=(620, 260) enemies=0 tracks=0 walls=0 crates=0 pots=0 hp=19 gas=0 fps=9.9
+[2026-05-13 20:40:58,919] [INFO] [neurobrawl] state=retreat wp=(620, 260) enemies=1 tracks=1 walls=0 crates=0 pots=0 hp=17 gas=0 fps=9.4
+[2026-05-13 20:41:00,929] [INFO] [neurobrawl] state=retreat wp=(620, 260) enemies=1 tracks=1 walls=0 crates=0 pots=0 hp=17 gas=0 fps=9.5
+[2026-05-13 20:41:03,010] [INFO] [neurobrawl] state=patrol wp=(1220, 740) enemies=0 tracks=1 walls=0 crates=0 pots=0 hp=100 gas=0 fps=9.0
